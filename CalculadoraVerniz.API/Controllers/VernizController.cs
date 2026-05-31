@@ -1,4 +1,5 @@
-﻿using CalculadoraVerniz.API.DTOs;
+﻿using CalculadoraVerniz.API.DTO;
+using CalculadoraVerniz.API.DTOs;
 using CalculadoraVerniz.Core.Models;
 using CalculadoraVerniz.Core.Services;
 using Microsoft.AspNetCore.Mvc;
@@ -18,7 +19,7 @@ namespace CalculadoraVerniz.API.Controllers
         }
 
         [HttpPost("calcular")]
-        public IActionResult Calcular(CalculoRequestDto request)
+        public IActionResult Calcular(RequestGlobal request)
         {
             if (!request.Medidas.Any())
             {
@@ -34,7 +35,7 @@ namespace CalculadoraVerniz.API.Controllers
 
             
 
-            var response = _calculadora.CalcularTotais(medidas);
+            var response = _calculadora.CalcularTotais(medidas, ConfigMapper.Mapper(request.Config));
 
             return Ok(CalculoMapper.Mapper(response));
         }
