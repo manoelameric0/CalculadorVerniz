@@ -1,6 +1,5 @@
 ﻿<!DOCTYPE html>
-
-<html lang="pt-br" xmlns="http://www.w3.org/1999/xhtml">
+<html lang="pt-br">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -10,67 +9,70 @@
     <title>Calculadora Verniz</title>
 </head>
 <body>
+
     <div class="app-container">
-
         <div class="header">
-            <h1>Calculadora Verniz</h1>
-        </div>
-
-        <button id="btnConfig">Configurações</button>
-
-        <div id="janelaConfig" class="modal-config" style="display: none;"> 
-            <div class="conteudo-config">
-                <h3>Configurações de Consumo</h3>
-
-                <div class="campo-grupo">
-                    <label>Consumo por m² (ml):</label>
-                    <input type="number" id="inputConsumo">
-                </div>
-
-                <div class="campo-grupo">
-                    <label>Proporção Verniz:</label>
-                    <div class="proporcao-container">
-                        <input type="number" id="vernizParte" min="1">
-                        <span>pra</span>
-                        <input type="number" id="vernizTotal" min="1">
-                    </div>
-                </div>
-
-                <div class="campo-grupo">
-                    <label>Proporção Catalisador</label>
-                    <div class="proporcao-container">
-                        <input type="number" id="catalisadorParte" min="1">
-                        <span>pra</span>
-                        <input type="number" id="catalisadorTotal" min="1">
-                    </div>
-                </div>
-
-                <div class="botoes-config">
-                    <button id="btnFecharConfig">Fechar</button>
-                </div>
+            <div class="logo-titulo">
+                <img src="icons/icon-512.png" alt="Logo" class="app-logo"> 
+                <h1>Calculadora Verniz</h1>
             </div>
+            <button id="btnEngrenagem" class="btn-engrenagem">⚙️</button>
         </div>
 
         <div class="input-group">
             <input id="inputLargura" type="number" placeholder="Largura (cm)">
-
             <input id="inputAltura" type="number" placeholder="Altura (cm)">
-
-            <button id="btnAdicionar">Adicionar</button>
-
+            <button id="btnAdicionar" class="btn-azul">Adicionar</button>
         </div>
 
         <div class="result-card">
             <h2 id="resultTitle">Adicionados</h2>
-
-            <div id="resultContent">
-
-            </div>
+            <div id="resultContent"></div>
         </div>
 
-        <button id="btnCalcular">Calcular</button>
-        
+        <button id="btnCalcular" class="btn-azul">Calcular</button>
     </div>
-<script type="module" src="script.js"></script>
+
+    <div id="janelaConfig" class="modal-config" style="display: none;">
+        <div class="conteudo-config">
+            
+            <button id="btnFecharConfig" class="btn-fechar-x-vermelho">X</button>
+            
+            <h2>Configurações ML's</h2>
+            
+            <div class="config-linhas-container">
+              
+                <div class="linha-config">
+                    <label>Consumo m² :</label>
+                    <div class="inputs-bloco">
+                        <input type="number" id="inputConsumo" class="input-valores-padrao" placeholder="80">
+                    </div>
+                </div>
+
+                <div class="linha-config">
+                    <label>Proporção Verniz :</label>
+                    <div class="inputs-bloco">
+                        <input type="number" id="vernizParte" class="input-valores-padrao" placeholder="5">
+                        <span class="texto-pra">Pra</span>
+                        <input type="number" id="vernizTotal" class="input-valores-padrao" placeholder="6">
+                    </div>
+                </div>
+
+                <div class="linha-config">
+                    <label>Proporção Catalisador :</label>
+                    <div class="inputs-bloco">
+                        <input type="number" id="catalisadorParte" class="input-valores-padrao" placeholder="1">
+                        <span class="texto-pra">Pra</span>
+                        <input type="number" id="catalisadorTotal" class="input-valores-padrao" placeholder="6">
+                    </div>
+                </div>
+
+            </div>
+
+            <button id="btnSalvarConfig" class="btn-salvar-modal">Salvar</button>
+        </div>
+    </div>
+
+    <script type="module" src="script.js"></script>
 </body>
 </html>
