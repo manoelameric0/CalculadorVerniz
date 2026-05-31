@@ -28,12 +28,13 @@ self.addEventListener("fetch", function (event){
     );
 });
 
-const CACHE_NAME = "verniz-cache-v8";
+const CACHE_NAME = "verniz-cache-v10";
 const urlsToCache = [
     "./",
     "index.html",
     "style.css",
     "script.js",
     "manifest.json",
-    "calculators/verniz-service.js"
+    "calculators/verniz-service.js",
+    "icons/icon-512.png"
 ];
