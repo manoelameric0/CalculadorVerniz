@@ -7,8 +7,25 @@ export class ResultadoCalculo {
   }
 }
 
+// export const Config = {
+//     consumoM2 : 80,
+//     proporcaoVerniz : 5/6,
+//     proporcaoCatalisador : 1/6
+    
+// }
+
 export class VernizService {
+
+  constructor(){
+    this.config = {
+      consumoM2 : 80,
+    proporcaoVerniz : 5/6,
+    proporcaoCatalisador : 1/6
+    }
+  }
+
   async CalcularTotais(medidas) {
+    const Config = this.config;
 
     if (!navigator.onLine) {
       return Calcular();
@@ -16,9 +33,9 @@ export class VernizService {
 
     try {
     const controller = new AbortController();
-    const idDoTimer = setTimeout(function(){
+    const idDoTimer = setTimeout(() => {
       controller.abort();
-    }, 8000);
+    }, 5000);
 
     const response = await fetch("https://calculadora-verniz-api.onrender.com/api/Verniz/calcular", {
         method: "POST",
@@ -26,7 +43,8 @@ export class VernizService {
             "Content-Type": "application/json"
         },
         body: JSON.stringify({
-            medidas: medidas
+            medidas: medidas,
+            config: Config
         }),
         signal: controller.signal
     });
@@ -48,13 +66,22 @@ export class VernizService {
       return Calcular();
     }
 
+
     function Calcular(){
       let areaTotal = medidas.reduce((acc, m) => acc + (m.largura * m.altura), 0);
       areaTotal = areaTotal / 10000;
 
-      let mlTotal = areaTotal * 80;
-      let verniz = mlTotal * 5 / 6;
-      let catalizador = mlTotal * 1 / 6;
+      // testando novas config
+      // const novosValores = {
+      //   consumoM2: 80,
+      //   proporcaoVerniz: 4/5,
+      //   proporcaoCatalisador: 1/5
+      // }
+      // atualizarConfig(novosValores);
+
+      let mlTotal = areaTotal * Config.consumoM2;
+      let verniz = mlTotal * Config.proporcaoVerniz;
+      let catalizador = mlTotal * Config.proporcaoCatalisador;
 
       medidas.length = 0;
 
@@ -63,4 +90,16 @@ export class VernizService {
     }
     
   }
+
+  async atualizarConfig(novosValores){
+    this.config.consumoM2 = novosValores.consumoM2 || this.config.consumoM2;
+
+    this.config.proporcaoVerniz = novosValores.proporcaoVerniz || this.config.proporcaoVerniz;
+
+    this.config.proporcaoCatalisador = novosValores.proporcaoCatalisador || this.config.proporcaoCatalisador;
+
+    console.log("Novas configurações aplicadas com sucesso:", this.config);
+  }
+
 }
+
