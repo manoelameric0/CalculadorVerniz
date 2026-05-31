@@ -5,12 +5,12 @@ namespace CalculadoraVerniz.Core.Services;
 
 public class CalculoVernizService
 {
-    public ResultadoCalculo CalcularTotais(List<Medida> medidas)
+    public ResultadoCalculo CalcularTotais(List<Medida> medidas, Config config)
     {
         var areaTotal = medidas.Sum(m => m.Area);
-        decimal mlTotal = areaTotal * 80;
-        decimal verniz = mlTotal * 5 / 6;
-        decimal catalizador = mlTotal * 1 / 6;
+        decimal mlTotal = areaTotal * config.ConsumoM2;
+        decimal verniz = mlTotal * config.ProporcaoVerniz;
+        decimal catalizador = mlTotal * config.ProporcaoCatalisador;
 
         medidas.Clear();
 
