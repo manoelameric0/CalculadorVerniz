@@ -97,6 +97,83 @@ body {
     box-shadow: 0 4px 12px rgba(0,0, 0, 0.7)
 }
 
+/* ADICIONE ESTE BLOCO ABAIXO DO .RESULT-CARD */
+#resultContent {
+    max-height: 180px;    /* Trava a caixinha para não crescer infinitamente */
+    overflow-y: auto;     /* Adiciona a barra de rolagem se os itens passarem do tamanho */
+    overflow-x: hidden;   /* Esconde rolagens laterais indesejadas */
+    padding-right: 5px;   /* Cria um espaço confortável para a barra de rolagem */
+}
+
+/* Customização elegante da barra de rolagem interna para o tema escuro */
+#resultContent::-webkit-scrollbar {
+    width: 6px;
+}
+#resultContent::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.03);
+    border-radius: 4px;
+}
+#resultContent::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 4px;
+}
+#resultContent::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.3);
+}
+
+/* --- ESTILIZAÇÃO E COMPORTAMENTO DO REMOVER ITENS --- */
+
+/* Alinhamento da linha de itens injetados */
+#resultContent div, 
+#resultContent li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 0;
+}
+
+/* O botão X de remover (Oculto por padrão, idêntico ao do modal) */
+#resultContent .btn-remover {
+    display: none; /* Escondido por padrão */
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    background-color: #ff0000; /* Vermelho */
+    color: white; /* X Branco */
+    border: 1px solid #fff;
+    border-radius: 50%; /* Perfeitamente redondo */
+    font-size: 11px;
+    font-weight: bold;
+    cursor: pointer;
+    padding: 0;
+    line-height: 1;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+    transition: background-color 0.2s ease;
+}
+
+/* Efeito ao passar o mouse em cima do botão de fechar */
+.btn-remover:hover {
+    background-color: #cc0000; /* Vermelho levemente mais escuro */
+}
+
+/* GATILHO: Quando o mouse passar por cima da linha do item, o botão "X" aparece */
+#resultContent div:hover button, 
+#resultContent li:hover button {
+    display: flex; /* Torna o botão visível instantaneamente */
+}
+
+/* 🎯 O GATILHO DO CLIQUE: O botão só aparece se a linha pai tiver a classe ".selecionado" */
+#resultContent div.selecionado .btn-remover, 
+#resultContent li.selecionado .btn-remover {
+    display: flex; 
+}
+
+#resultContent div.selecionado,
+#resultContent li.selecionado {
+    background-color: rgba(255, 255, 255, 0.05);
+}
+
 .result-card h2 {
     margin-top: 0;
     font-size: 22px;
