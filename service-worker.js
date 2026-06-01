@@ -28,7 +28,7 @@ self.addEventListener("fetch", function (event){
     );
 });
 
-const CACHE_NAME = "verniz-cache-v10";
+const CACHE_NAME = "verniz-cache-v11";
 const urlsToCache = [
     "./",
     "index.html",
