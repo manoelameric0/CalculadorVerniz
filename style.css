@@ -97,6 +97,86 @@ body {
     box-shadow: 0 4px 12px rgba(0,0, 0, 0.7)
 }
 
+/* --- SISTEMA DE ABAS DO HISTÓRICO --- */
+
+/* Cabeçalho do Card alinhando Adicionados à esquerda e Histórico à direita */
+.result-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+/* Reseta margens do H2 para alinhar com o botão */
+.result-card-header h2 {
+    margin: 0;
+}
+
+/* Botão do Histórico do lado direito */
+.aba-titulo-botao {
+    background: transparent;
+    border: none;
+    color: #666666; /* Começa cinza apagado */
+    font-size: 22px;
+    font-weight: bold;
+    cursor: pointer;
+    padding: 0;
+    transition: color 0.2s ease;
+}
+
+/* Estados visuais de ativo e inativo para os títulos/botões */
+.aba-titulo.ativa, 
+.aba-titulo-botao.ativa {
+    color: #ffffff !important;
+}
+
+.aba-titulo:not(.ativa) {
+    color: #666666;
+    cursor: pointer;
+}
+
+/* Container do corpo para gerenciar a exibição das abas */
+.result-card-body {
+    position: relative;
+}
+
+/* Controla quais conteúdos aparecem na tela */
+.aba-conteudo {
+    display: none; /* Esconde por padrão */
+}
+
+.aba-conteudo.ativa {
+    display: block; /* Mostra apenas a aba ativa */
+}
+
+/* Aplica a mesma barra de rolagem cirúrgica e trava de altura para o Histórico */
+#historicoContent {
+    max-height: 180px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding-right: 5px;
+}
+
+#historicoContent::-webkit-scrollbar { width: 6px; }
+#historicoContent::-webkit-scrollbar-track { background: rgba(255, 255, 255, 0.03); border-radius: 4px; }
+#historicoContent::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.15); border-radius: 4px; }
+#historicoContent::-webkit-scrollbar-thumb:hover { background: rgba(255, 255, 255, 0.3); }
+
+/* Estilização das linhas de resultado dentro do histórico */
+.item-historico {
+    padding: 10px;
+    border-bottom: 1px solid #222;
+    font-size: 14px;
+    color: #ccc;
+    line-height: 1.4;
+}
+.item-historico:last-child {
+    border-bottom: none;
+}
+.item-historico strong {
+    color: #2563eb; /* Destaca os totais com o azul padrão */
+}
+
 /* ADICIONE ESTE BLOCO ABAIXO DO .RESULT-CARD */
 #resultContent {
     max-height: 180px;    /* Trava a caixinha para não crescer infinitamente */

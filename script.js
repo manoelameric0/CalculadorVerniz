@@ -5,6 +5,7 @@ import { VernizService } from "./calculators/verniz-service.js";
 // ==========================================
 const service = new VernizService();
 const medidas = [];
+let historicoSessao = [];
 
 // Valores padrões que servem de base para a comparação de cores (UX)
 const valoresOriginais = {
@@ -25,6 +26,12 @@ let catalisadorDenominador = 6;
 // 2. MAPEAMENTO DOS ELEMENTOS DO DOM (HTML)
 // ==========================================
 // Elementos da Tela Principal
+
+const titleAba = document.getElementById("resultTitle");
+const btnAbaHistorico = document.getElementById("btnHistorico");
+const containerListaNormal = document.getElementById("resultContent");
+const containerHistorico = document.getElementById("historicoContent");
+
 const resultContent = document.getElementById("resultContent");
 const resultTitle = document.getElementById("resultTitle");
 const inputLargura = document.getElementById("inputLargura");
@@ -157,6 +164,48 @@ function renderizarMedidas() {
   });
 }
 
+// Função para renderizar visualmente a lista de histórico
+function renderizarHistorico() {
+    containerHistorico.innerHTML = "";
+    
+    if (historicoSessao.length === 0) {
+        containerHistorico.innerHTML = '<div style="color:#555; text-align:center; padding-top:20px;">Nenhum cálculo nesta seção.</div>';
+        return;
+    }
+
+    historicoSessao.forEach(item => {
+        // Aplica exatamente as mesmas formatações condicionais do seu bloco de resultados
+        const textoArea = item.areaTotal >= 1
+            ? `${+item.areaTotal.toFixed(1)}m²`
+            : `${+(item.areaTotal * 100).toFixed(1)}cm`;
+
+        const textoMlTotal = item.mlTotal >= 1000
+            ? `${+(item.mlTotal / 1000).toFixed(1)}L`
+            : `${+item.mlTotal.toFixed(1)}ML`;
+
+        const textoVerniz = item.verniz >= 1000
+            ? `${+(item.verniz / 1000).toFixed(1)}L`
+            : `${+item.verniz.toFixed(1)}ML`;
+
+        const textoCatalisador = item.catalizador >= 1000
+            ? `${+(item.catalizador / 1000).toFixed(1)}L`
+            : `${+item.catalizador.toFixed(1)}ML`;
+
+        const div = document.createElement("div");
+        div.className = "item-historico";
+        
+        // Estrutura visual limpa e idêntica, contendo a hora na primeira linha
+        div.innerHTML = `
+            <div style="font-weight: bold; color: #666; margin-bottom: 5px;">🕒 [${item.dataHora}]</div>
+            <p style="margin: 4px 0;">Área Total: ${textoArea}</p>
+            <p style="margin: 4px 0;">ML total: ${textoMlTotal}</p>
+            <p style="margin: 4px 0;">Verniz: ${textoVerniz}</p>
+            <p style="margin: 4px 0;">Catalisador: ${textoCatalisador}</p>
+        `;
+        containerHistorico.appendChild(div);
+    });
+}
+
 // ==========================================
 // 4. ESCUTADORES DE EVENTOS (GATILHOS)
 // ==========================================
@@ -164,6 +213,29 @@ function renderizarMedidas() {
 // Gatilhos para Abrir as Configurações (Ambos chamam a mesma função)
 // btnConfig.addEventListener("click", abrirConfiguracoes);
 btnEngrenagem.addEventListener("click", abrirConfiguracoes);
+
+// Evento: Clicar em "Histórico" (Lado Direito)
+btnAbaHistorico.addEventListener("click", function() {
+    titleAba.classList.remove("ativa");
+    btnAbaHistorico.classList.add("ativa");
+    
+    containerListaNormal.classList.remove("ativa");
+    containerHistorico.classList.add("ativa");
+    
+    renderizarHistorico();
+});
+
+// Evento: Clicar em "Adicionados / Resultado" (Lado Esquerdo) para voltar
+titleAba.addEventListener("click", function() {
+    // Só permite clicar para voltar se não estiver ativo
+    if (!titleAba.classList.contains("ativa")) {
+        btnAbaHistorico.classList.remove("ativa");
+        titleAba.classList.add("ativa");
+        
+        containerHistorico.classList.remove("ativa");
+        containerListaNormal.classList.add("ativa");
+    }
+});
 
 // Gatilho para Fechar sem Salvar (Botão X)
 btnFecharConfig.addEventListener("click", function () {
@@ -232,6 +304,20 @@ btnCalcular.addEventListener("click", async function () {
 
   const data = await service.CalcularTotais(medidas);
 
+  // Exemplo de como inserir no array dentro do bloco de sucesso do seu cálculo:
+// Substitua pelas variáveis reais que guardam os seus ml calculados.
+const novoRegistro = {
+    dataHora: new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }),
+    // Faz o mapeamento aceitando as propriedades reais locais ou da API
+    areaTotal: data.areaTotal !== undefined ? data.areaTotal : (data.AreaTotal || 0),
+    mlTotal: data.mlTotal !== undefined ? data.mlTotal : (data.MlTotal || 0),
+    verniz: data.verniz !== undefined ? data.verniz : (data.Verniz || 0),
+    catalizador: data.catalizador !== undefined ? data.catalizador : (data.Catalizador || 0)
+};
+
+historicoSessao.unshift(novoRegistro);
+renderizarHistorico();
+
   resultTitle.textContent = "Resultado";
   resultContent.innerHTML = `
         <p>Área Total: ${
@@ -252,7 +338,7 @@ btnCalcular.addEventListener("click", async function () {
             : `${+data.verniz.toFixed(1)}ML`
         }</p>
 
-        <p>Catalizador: ${
+        <p>Catalisador: ${
           data.catalizador >= 1000
             ? `${+(data.catalizador / 1000).toFixed(1)}L`
             : `${+data.catalizador.toFixed(1)}ML`

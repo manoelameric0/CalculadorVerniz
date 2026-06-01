@@ -1,9 +1,9 @@
 export class ResultadoCalculo {
-  constructor(areaTotal, mlTotal, verniz, catalizador) {
-    this.areaTotal = areaTotal;
-    this.mlTotal = mlTotal;
+  constructor(AreaTotal, MlTotal, verniz, Catalizador) {
+    this.areaTotal = AreaTotal;
+    this.mlTotal = MlTotal;
     this.verniz = verniz;
-    this.catalizador = catalizador;
+    this.catalizador = Catalizador;
   }
 }
 
@@ -68,8 +68,8 @@ export class VernizService {
 
 
     function Calcular(){
-      let areaTotal = medidas.reduce((acc, m) => acc + (m.largura * m.altura), 0);
-      areaTotal = areaTotal / 10000;
+      let AreaTotal = medidas.reduce((acc, m) => acc + (m.largura * m.altura), 0);
+      AreaTotal = AreaTotal / 10000;
 
       // testando novas config
       // const novosValores = {
@@ -79,14 +79,14 @@ export class VernizService {
       // }
       // atualizarConfig(novosValores);
 
-      let mlTotal = areaTotal * Config.consumoM2;
-      let verniz = mlTotal * Config.proporcaoVerniz;
-      let catalizador = mlTotal * Config.proporcaoCatalisador;
+      let MlTotal = AreaTotal * Config.consumoM2;
+      let Verniz = MlTotal * Config.proporcaoVerniz;
+      let Catalizador = MlTotal * Config.proporcaoCatalisador;
 
       medidas.length = 0;
 
       console.log("Calculo-Local");
-      return new ResultadoCalculo(areaTotal, mlTotal, verniz, catalizador);
+      return new ResultadoCalculo(AreaTotal, MlTotal, Verniz, Catalizador);
     }
     
   }
