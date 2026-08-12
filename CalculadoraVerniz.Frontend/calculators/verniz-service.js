@@ -68,6 +68,10 @@ export class VernizService {
 
 
     function Calcular(){
+      if (medidas == null) {
+        alert("Adicione ao menos uma medida.")
+      }
+      
       let AreaTotal = medidas.reduce((acc, m) => acc + (m.largura * m.altura), 0);
       AreaTotal = AreaTotal / 10000;
 
